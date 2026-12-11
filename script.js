@@ -311,7 +311,7 @@
   let lastScratch = null;
 
   function paintLayer(w, h) {
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     const grad = ctx.createLinearGradient(0, 0, w, h);
     grad.addColorStop(0, '#2b2b2e');
     grad.addColorStop(.55, '#19191b');
@@ -356,6 +356,7 @@
     paintLayer(rect.width, rect.height);
     revealed = false;
     lastScratch = null;
+    moveCount = 0;
     canvas.classList.remove('revealed');
     scratchWrap.classList.remove('done');
     scratchBar.style.width = '0%';
@@ -376,6 +377,7 @@
 
   function scratchAt(e) {
     if (!drawing || revealed || !canvas) return;
+    if (e.cancelable) e.preventDefault();
     const rect = canvas.getBoundingClientRect();
     const p = { x: e.clientX - rect.left, y: e.clientY - rect.top };
     if (lastScratch) {
@@ -425,12 +427,13 @@
     canvas.addEventListener('pointerdown', (e) => {
       drawing = true;
       lastScratch = null;
+      if (e.cancelable) e.preventDefault();
       try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* синтетические события */ }
       scratchAt(e);
     });
     canvas.addEventListener('pointermove', scratchAt);
-    canvas.addEventListener('pointerup', () => { drawing = false; lastScratch = null; });
-    canvas.addEventListener('pointercancel', () => { drawing = false; lastScratch = null; });
+    canvas.addEventListener('pointerup', () => { drawing = false; lastScratch = null; checkProgress(); });
+    canvas.addEventListener('pointercancel', () => { drawing = false; lastScratch = null; checkProgress(); });
     scratchReplay.addEventListener('click', initScratch);
   }
 
