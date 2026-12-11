@@ -529,7 +529,7 @@
     d.querySelector('.modal-close').focus({ preventScroll: true });
   }
 
-  function openPaperModal(paper, tag) {
+  function openPaperModal(paper, tag, scene) {
     const wrap = document.createElement('div');
     wrap.className = 'modal-paper';
     Array.from(paper.childNodes).forEach((node) => wrap.append(node.cloneNode(true)));
@@ -545,7 +545,8 @@
       });
     }
 
-    openModal({ tag, node: wrap });
+    const pageScene = ({'letter':'letter','wish':'wish','final':'final'})[document.body.dataset.page] || 'letter';
+    openModal({ tag, node: wrap, scene: scene || pageScene });
   }
 
   /* ---------- конверты ---------- */
@@ -608,11 +609,11 @@
 
   /* ---------- 6 миниподарков (3 скретча + 3 стикера) ---------- */
   const MINI = [
-    { kind:'scratch', mark:'★', icon:"<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M24 3l4.6 14.4L43 22l-14.4 4.6L24 41l-4.6-14.4L5 22l14.4-4.6z\" fill=\"#d7ff45\" stroke=\"#0c0c0c\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M38 5v8M34 9h8\" stroke=\"#e63946\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><circle cx=\"9\" cy=\"39\" r=\"3.2\" fill=\"#e63946\" stroke=\"#0c0c0c\" stroke-width=\"2\"/><circle cx=\"41\" cy=\"38\" r=\"2.2\" fill=\"#f26b2c\" stroke=\"#0c0c0c\" stroke-width=\"1.6\"/></svg>", title:'искры', type:'скретч', text:'Ты умеешь делать день ярче одним сообщением.', sticker:'✦' },
+    { kind:'scratch', mark:'★', icon:"<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M24 3l4.6 14.4L43 22l-14.4 4.6L24 41l-4.6-14.4L5 22l14.4-4.6z\" fill=\"#d7ff45\" stroke=\"#0c0c0c\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M38 5v8M34 9h8\" stroke=\"#e63946\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><circle cx=\"9\" cy=\"39\" r=\"3.2\" fill=\"#e63946\" stroke=\"#0c0c0c\" stroke-width=\"2\"/><circle cx=\"41\" cy=\"38\" r=\"2.2\" fill=\"#f26b2c\" stroke=\"#0c0c0c\" stroke-width=\"1.6\"/></svg>", title:'искры', type:'скретч', text:'Ты умеешь делать день ярче одним смс добрым утром.', sticker:'✦' },
     { kind:'sticker', mark:'❤', icon:"<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M24 41C10 31 4 24 4 16 4 9 9 5 14 5c4 0 7.4 2.2 10 5.4C26.6 7.2 30 5 34 5c5 0 10 4 10 11 0 8-6 15-20 25z\" fill=\"#e63946\" stroke=\"#0c0c0c\" stroke-width=\"2.7\" stroke-linejoin=\"round\"/><path d=\"M12 15c1-3 3-4.6 5.5-5\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".7\"/><circle cx=\"35\" cy=\"35\" r=\"2.4\" fill=\"#d7ff45\" stroke=\"#0c0c0c\" stroke-width=\"1.8\"/></svg>", title:'тепло', type:'стикер', text:'Пусть рядом будет больше людей, с которыми спокойно и легко.' },
-    { kind:'scratch', mark:'☀', icon:"<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M24 2v6M24 40v6M2 24h6M40 24h6M8 8l4.5 4.5M35.5 35.5L40 40M40 8l-4.5 4.5M12.5 35.5L8 40\" stroke=\"#d7ff45\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"12\" fill=\"#f26b2c\" stroke=\"#0c0c0c\" stroke-width=\"2.7\"/><circle cx=\"20\" cy=\"21\" r=\"2.4\" fill=\"#f3f0e7\"/><path d=\"M18 29q6 4 12 0\" stroke=\"#0c0c0c\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/></svg>", title:'свет', type:'скретч', text:'У тебя классное чувство вкуса — в мелочах и в большом.', sticker:'☻' },
+    { kind:'scratch', mark:'☀', icon:"<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M24 2v6M24 40v6M2 24h6M40 24h6M8 8l4.5 4.5M35.5 35.5L40 40M40 8l-4.5 4.5M12.5 35.5L8 40\" stroke=\"#d7ff45\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"12\" fill=\"#f26b2c\" stroke=\"#0c0c0c\" stroke-width=\"2.7\"/><circle cx=\"20\" cy=\"21\" r=\"2.4\" fill=\"#f3f0e7\"/><path d=\"M18 29q6 4 12 0\" stroke=\"#0c0c0c\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/></svg>", title:'свет', type:'скретч', text:'Ты реально свет в конце туннеля.', sticker:'☻' },
     { kind:'sticker', mark:'✿', icon:"<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><g stroke=\"#0c0c0c\" stroke-width=\"2.4\"><circle cx=\"24\" cy=\"10\" r=\"7.6\" fill=\"#f3f0e7\"/><circle cx=\"38\" cy=\"24\" r=\"7.6\" fill=\"#f3f0e7\"/><circle cx=\"24\" cy=\"38\" r=\"7.6\" fill=\"#f3f0e7\"/><circle cx=\"10\" cy=\"24\" r=\"7.6\" fill=\"#f3f0e7\"/><circle cx=\"34\" cy=\"14\" r=\"6.6\" fill=\"#e63946\"/><circle cx=\"14\" cy=\"34\" r=\"6.6\" fill=\"#e63946\"/></g><circle cx=\"24\" cy=\"24\" r=\"8\" fill=\"#d7ff45\" stroke=\"#0c0c0c\" stroke-width=\"2.4\"/><circle cx=\"21\" cy=\"22\" r=\"1.8\" fill=\"#0c0c0c\"/><circle cx=\"27\" cy=\"22\" r=\"1.8\" fill=\"#0c0c0c\"/><path d=\"M21 27q3 2.4 6 0\" stroke=\"#0c0c0c\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\"/></svg>", title:'улыбка', type:'стикер', text:'Пусть поводов улыбаться будет больше, чем причин сомневаться.' },
-    { kind:'scratch', mark:'⚡', icon:"<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M28 3L11 26h9l-3 19 19-26h-9z\" fill=\"#d7ff45\" stroke=\"#0c0c0c\" stroke-width=\"2.7\" stroke-linejoin=\"round\"/><path d=\"M26 9L15 24\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\".6\"/><circle cx=\"39\" cy=\"9\" r=\"2.4\" fill=\"#e63946\" stroke=\"#0c0c0c\" stroke-width=\"1.6\"/></svg>", title:'драйв', type:'скретч', text:'В тебе есть смелость, которая многим только снится.', sticker:'★' },
+    { kind:'scratch', mark:'⚡', icon:"<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M28 3L11 26h9l-3 19 19-26h-9z\" fill=\"#d7ff45\" stroke=\"#0c0c0c\" stroke-width=\"2.7\" stroke-linejoin=\"round\"/><path d=\"M26 9L15 24\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\".6\"/><circle cx=\"39\" cy=\"9\" r=\"2.4\" fill=\"#e63946\" stroke=\"#0c0c0c\" stroke-width=\"1.6\"/></svg>", title:'драйв', type:'скретч', text:'В тебе есть то, что другим только снится.', sticker:'★' },
     { kind:'sticker', mark:'✦', icon:"<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M24 24c-2 6-5 11-8 18\" stroke=\"#0c0c0c\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M24 24c-2 6-5 11-8 18\" stroke=\"#d7ff45\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><g stroke=\"#0c0c0c\" stroke-width=\"2.5\"><path d=\"M24 22c-9-9-9-17-2-17 5 0 6 7 2 17z\" fill=\"#e63946\"/><path d=\"M26 24c9-9 17-9 17-2 0 5-7 6-17 2z\" fill=\"#d7ff45\"/><path d=\"M24 26c9 9 9 17 2 17-5 0-6-7-2-17z\" fill=\"#e63946\"/><path d=\"M22 24c-9 9-17 9-17 2 0-5 7-6 17-2z\" fill=\"#d7ff45\"/></g><circle cx=\"24\" cy=\"24\" r=\"3\" fill=\"#f3f0e7\" stroke=\"#0c0c0c\" stroke-width=\"1.8\"/></svg>", title:'удача', type:'стикер', text:'Пусть нужные вещи складываются вовремя, а хорошие — неожиданно.' }
   ];
   const ACCENTS = ['#d7ff45', '#e63946', '#f26b2c', '#e9e5dc', '#d7ff45', '#e63946'];
@@ -705,16 +706,16 @@
   const TREE = [
     { mark: '✦', title: 'снег', text: 'Пусть этот снег оставит тебя там, где тепло.' },
     { mark: '●', title: 'огоньки', text: 'Пусть в жизни всегда будет свет — и не только гирлянд.' },
-    { mark: '✕', title: 'музыка', text: 'Пусть будет плейлист на любое настроение. Вот этот сейчас.' },
-    { mark: '▲', title: 'дорога', text: 'Хорошая дорога. Она уже есть, ты проверяла.' },
+    { mark: '✕', title: 'музыка', text: 'Пусть будет плейлист на любое настроение. Типа гуфа.' },
+    { mark: '▲', title: 'дорога', text: 'Хорошего тебе пути. Он уже есть, главное его найти.' },
     { mark: '♪', title: 'смех', text: 'Пусть будет больше смешного — в том самом хорошем смысле.' },
     { mark: '★', title: 'звезда', text: 'Пусть будет время просто выдохнуть. Без чувства вины.' },
-    { mark: '☾', title: 'сон', text: 'Пусть хватает сна, а не только дедлайнов.' },
-    { mark: '✚', title: 'сила', text: 'Пусть самые смелые идеи реально вырастут. Ты можешь.' },
-    { mark: '◆', title: 'шанс', text: 'Пусть будет куда расти и зачем.' },
+    { mark: '☾', title: 'сон', text: 'Чтобы хватала сна, а не только движа.' },
+    { mark: '✚', title: 'сила', text: 'Пусть самые хорошие идеи реально вырастут. .' },
+    { mark: '◆', title: 'шанс', text: 'Огромного тебе роста в твои 20 годиков.' },
     { mark: '✿', title: 'дом', text: 'Пусть всегда будет место, где тебя ждут и рады.' },
     { mark: '➜', title: 'движ', text: 'Пусть хватает сил на все планы и энергии на мелочи.' },
-    { mark: '✷', title: 'новый год', text: 'С новым годом, Полина. Это надолго. ✦' }
+    { mark: '✷', title: 'новый год', text: 'С новым годом, Полинчик. ✦' }
   ];
 
   const PRESENTS = [
