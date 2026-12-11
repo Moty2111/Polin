@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0c0d">
+  <title>Подарки — для Полины</title>
+  <meta name="description" content="Подарки и открытки для Полины. 12 декабря.">
+  <meta property="og:title" content="Полина, с днём рождения">
+  <meta property="og:description" content="Маленькая интерактивная открытка с подарками и сюрпризами.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="og-image.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0d'/%3E%3Ctext x='32' y='47' font-family='Arial Black,Arial' font-size='42' font-weight='900' text-anchor='middle' fill='%23d7ff45'%3E%D0%9F%3C/text%3E%3Ccircle cx='52' cy='13' r='6' fill='%23e63946'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Rubik+Mono+One&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="gifts">
+  <div class="wall" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="site">
+    <header class="page-head">
+      <a class="back" href="index.html">← открытка</a>
+      <p class="kicker">12 декабря · подарки</p>
+      <h1 class="page-title">ПОДАРКИ<br><em>ДЛЯ ПОЛИНЫ</em></h1>
+      <p class="page-count">6 вкладышей · 3 письма · ёлка</p>
+      <div class="gift-icons" aria-hidden="true">
+        <span class="giftbox"><i></i></span>
+        <span class="giftbox"><i></i></span>
+        <span class="giftbox"><i></i></span>
+        <span class="giftbox"><i></i></span>
+        <span class="giftbox"><i></i></span>
+      </div>
+    </header>
+
+    <section class="block" data-reveal>
+      <h2 class="block-title"><span class="title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M4 7h16v10H4z" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M4 12h16" stroke="currentColor" stroke-width="2"/><path d="M12 7c-1.5 0-3-1.2-3-2.5S10.2 2 12 4c1.8-2 3-1 3 .5S13.5 7 12 7z" stroke="currentColor" stroke-width="1.8"/></svg></span> миниподарки <small class="counter" id="miniCount">0 / 6</small></h2>
+      <div class="mini-bar"><i id="miniBar"></i></div>
+      <p class="mini-hint">3 скретча и 3 стикера — открой все ↘</p>
+      <div class="mini-grid mini-grid-6" id="miniGrid"></div>
+      <div class="mini-bonus" id="miniBonus" hidden>
+        <span class="mini-bonus-star" aria-hidden="true">★</span>
+        <p>все 6 открыты! это было красиво ✦</p>
+        <small>теперь загляни в письма ниже ↘</small>
+      </div>
+    </section>
+
+    <section class="block" data-reveal>
+      <div class="block-deco" aria-hidden="true">
+        <span class="deco-tag acid" style="right:2%;top:-36px;transform:rotate(6deg)">хрупкое</span>
+        <span class="deco-tag dark" style="left:2%;top:-36px;transform:rotate(-4deg)">не вскрывать до 12.12</span>
+        <span class="deco-star" style="right:30%;top:-34px;color:var(--orange);font-size:1.5rem">✷</span>
+      </div>
+      <h2 class="block-title"><span class="title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M3 7l9 7 9-7" stroke="currentColor" stroke-width="2"/><rect x="3" y="5" width="18" height="14" rx="1.5" stroke="currentColor" stroke-width="2"/></svg></span> письма</h2>
+      <div class="gift-grid">
+        <article class="gift-item">
+          <span class="gift-badge" aria-hidden="true"><span class="giftbox"><i></i></span><em>01</em></span>
+          <p class="gift-name">01 · Письмо</p>
+          <button class="envelope" type="button" aria-label="Открыть конверт с письмом" data-story="Тут лежит немного слов, которые давно хотелось сказать спокойно и по-честному.">
+            <span class="letter"><span class="letter-line">Для тебя</span></span>
+            <span class="env-back"></span>
+            <span class="env-front"></span>
+            <span class="env-flap"></span>
+            <span class="seal">✕</span>
+          </button>
+          <div class="gift-reveal" hidden>
+            <a class="page-btn" href="gift-letter.html">читать письмо <span>↗</span></a>
+          </div>
+        </article>
+        <article class="gift-item">
+          <span class="gift-badge" aria-hidden="true"><span class="giftbox"><i></i></span><em>02</em></span>
+          <p class="gift-name">02 · Желание</p>
+          <button class="envelope" type="button" aria-label="Открыть конверт с желанием" data-story="Маленький купон на хорошее настроение. Без сроков годности и без мелкого шрифта.">
+            <span class="letter"><span class="letter-line">Для тебя</span></span>
+            <span class="env-back"></span>
+            <span class="env-front"></span>
+            <span class="env-flap"></span>
+            <span class="seal">✕</span>
+          </button>
+          <div class="gift-reveal" hidden>
+            <a class="page-btn" href="gift-wish.html">открыть желание <span>↗</span></a>
+          </div>
+        </article>
+        <article class="gift-item">
+          <span class="gift-badge" aria-hidden="true"><span class="giftbox"><i></i></span><em>03</em></span>
+          <p class="gift-name">03 · Финал</p>
+          <button class="envelope" type="button" aria-label="Открыть последний конверт" data-story="Это ещё не конец. Самое тёплое спрятано там, где зажигаются огоньки.">
+            <span class="letter"><span class="letter-line">Для тебя</span></span>
+            <span class="env-back"></span>
+            <span class="env-front"></span>
+            <span class="env-flap"></span>
+            <span class="seal">✕</span>
+          </button>
+          <div class="gift-reveal" hidden>
+            <a class="page-btn dark" href="gift-final.html">открыть финал <span>↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" data-reveal>
+      <div class="block-deco" aria-hidden="true">
+        <span class="deco-tag red" style="left:2%;top:-36px;transform:rotate(-5deg)">дальше — ёлка</span>
+        <span class="deco-star" style="right:28%;top:-34px;color:var(--acid);font-size:1.5rem">✦</span>
+      </div>
+      <h2 class="block-title"><span class="title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M12 2l1.8 3.8 4.2.6-3 2.9.7 4.2-3.7-2-3.7 2 .7-4.2-3-2.9 4.2-.6L12 2z" stroke="currentColor" stroke-width="1.8"/><path d="M12 14v6M9 20h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span> новый год</h2>
+      <a class="page-btn dark wide" href="tree.html">перейти к ёлке <span>↗</span></a>
+    </section>
+
+    <nav class="page-nav">
+      <a href="index.html">← открытка</a>
+      <button class="share-btn nav-share" type="button">поделиться ↗</button>
+      <a href="tree.html">ёлка ↗</a>
+    </nav>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+</body>
+</html>

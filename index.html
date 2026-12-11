@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0c0d">
+  <title>Полина — с днём рождения!</title>
+  <meta name="description" content="Интерактивная открытка для Полины. 12 декабря.">
+  <meta property="og:title" content="Полина, с днём рождения">
+  <meta property="og:description" content="Интерактивная открытка с сюрпризами, пожеланиями и ёлкой.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="og-image.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0d'/%3E%3Ctext x='32' y='47' font-family='Arial Black,Arial' font-size='42' font-weight='900' text-anchor='middle' fill='%23d7ff45'%3E%D0%9F%3C/text%3E%3Ccircle cx='52' cy='13' r='6' fill='%23e63946'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Rubik+Mono+One&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="index">
+  <div class="wall" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <section class="intro" id="intro">
+    <div class="game-world" aria-hidden="true">
+      <span class="gx-cloud gc1"></span><span class="gx-cloud gc2"></span><span class="gx-cloud gc3"></span>
+      <span class="gx-star gs1">✦</span><span class="gx-star gs2">✧</span><span class="gx-star gs3">✦</span><span class="gx-star gs4">✦</span>
+      <span class="gx-city"></span>
+      <span class="gx-ground"></span>
+      <span class="gx-block gb1">?</span><span class="gx-block gb2">!</span><span class="gx-block gb3">★</span>
+      <span class="gx-spark gk1">✦</span><span class="gx-spark gk2">✷</span>
+    </div>
+
+    <span class="arcade-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="level-chip" aria-hidden="true">LEVEL 01 · 12.12</span>
+    <span class="intro-sticker st1" aria-hidden="true">12 · 12</span>
+    <span class="intro-sticker st2" aria-hidden="true">only for Polina</span>
+    <span class="intro-scribble sc1" aria-hidden="true">✦</span>
+    <span class="intro-scribble sc2" aria-hidden="true">✕</span>
+    <span class="intro-tape" aria-hidden="true"></span>
+
+    <div class="intro-hud" aria-hidden="true">
+      <span>1UP <b>12</b></span><span>SCORE <b>1212</b></span><span class="hud-extra">HI <b>9999</b></span><span>LVL <b>12</b></span><span class="hud-life">♥ ×∞</span><span class="hud-extra hud-credit">CREDIT <b>01</b></span>
+    </div>
+
+    <p class="kicker">12 декабря · player 1</p>
+    <h1 class="intro-title">
+      <span class="it-line it-1">ПОЛИНА</span>
+      <span class="it-line it-2">С ДНЁМ</span>
+      <span class="it-line it-3">РОЖДЕНИЯ<span class="it-bang">!</span></span>
+    </h1>
+
+    <div class="cast player-card" aria-hidden="true">
+      <span class="player-avatar" aria-hidden="true"><svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect width="16" height="16" fill="#0c0c0d"/><rect x="4" y="2" width="8" height="3" fill="#8a6a48"/><rect x="3" y="3" width="10" height="2" fill="#8a6a48"/><rect x="4" y="5" width="8" height="6" fill="#f0d7c0"/><rect x="5" y="7" width="2" height="2" fill="#2a5f9e"/><rect x="9" y="7" width="2" height="2" fill="#2a5f9e"/><rect x="5" y="7" width="1" height="1" fill="#d7f4ff"/><rect x="9" y="7" width="1" height="1" fill="#d7f4ff"/><rect x="7" y="10" width="2" height="1" fill="#c46b62"/><rect x="3" y="11" width="10" height="3" fill="#e63946"/><rect x="4" y="14" width="8" height="2" fill="#d7ff45"/></svg></span>
+      <span class="cast-info">
+        <span class="cast-label">player 1 · 12.12</span>
+        <strong class="cast-name">ПОЛИНА</strong>
+        <span class="cast-roles">подарки · письма · ёлка · сюрпризы</span>
+        <span class="cast-stats"><span><i style="--v:96%"></i></span><span><i style="--v:88%"></i></span><span><i style="--v:100%"></i></span></span>
+      </span>
+    </div>
+
+    <div class="marquee intro-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>с днём рождения <em>✦</em> 12 декабря <em>✦</em> только для Полины <em>✦</em> </span>
+        <span>с днём рождения <em>✦</em> 12 декабря <em>✦</em> только для Полины <em>✦</em> </span>
+      </div>
+    </div>
+
+    <div class="intro-sprites" aria-hidden="true">
+      <span class="isp isp-star"><svg viewBox="0 0 32 32"><path d="M16 2 L20.5 12 L31 12.5 L22.5 19 L25.5 29 L16 23 L6.5 29 L9.5 19 L1 12.5 L11.5 12 Z" fill="#d7ff45" stroke="#0c0c0c" stroke-width="2.4" stroke-linejoin="round"/><circle cx="13" cy="15" r="1.2" fill="#0c0c0c"/><circle cx="19" cy="15" r="1.2" fill="#0c0c0c"/><path d="M13 19q3 2 6 0" stroke="#0c0c0c" stroke-width="1.4" fill="none"/></svg></span>
+      <span class="isp isp-heart"><svg viewBox="0 0 32 32"><path d="M16 28 L5 17 C-1 11 3 3 10 4 C13 4 16 7 16 7 C16 7 19 4 22 4 C29 3 33 11 27 17 Z" fill="#e63946" stroke="#0c0c0c" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 10 q2-3 5-2" stroke="#f3f0e7" stroke-width="2" fill="none" opacity=".8"/></svg></span>
+      <span class="isp isp-gift"><svg viewBox="0 0 32 32"><rect x="4" y="12" width="24" height="17" fill="#d7ff45" stroke="#0c0c0c" stroke-width="2.4"/><rect x="3" y="8" width="26" height="6" fill="#d7ff45" stroke="#0c0c0c" stroke-width="2.4"/><rect x="13" y="8" width="6" height="21" fill="#e63946" stroke="#0c0c0c" stroke-width="2"/><path d="M16 8 C10 2 5 6 16 8 C27 6 22 2 16 8Z" fill="#e63946" stroke="#0c0c0c" stroke-width="2"/></svg></span>
+      <span class="isp isp-coin"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#d7ff45" stroke="#0c0c0c" stroke-width="2.6"/><circle cx="16" cy="16" r="9" fill="none" stroke="#0c0c0c" stroke-width="1.4" stroke-dasharray="2 2"/><text x="16" y="22" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="14" font-weight="900" fill="#0c0c0c">1</text></svg></span>
+      <span class="isp isp-ghost"><svg viewBox="0 0 32 32"><path d="M16 3 C8 3 5 9 5 17 V29 L10 25 L16 29 L22 25 L27 29 V17 C27 9 24 3 16 3Z" fill="#f3f0e7" stroke="#0c0c0c" stroke-width="2.4" stroke-linejoin="round"/><circle cx="12" cy="14" r="2.4" fill="#0c0c0d"/><circle cx="20" cy="14" r="2.4" fill="#0c0c0d"/><path d="M13 20q3 3 6 0" stroke="#e63946" stroke-width="2" fill="none"/></svg></span>
+    </div>
+
+    <div class="intro-start">
+      <p class="press-start" aria-hidden="true">press start<span class="blink">▮</span></p>
+      <button class="btn-open" id="openBtn" type="button">
+        <span class="btn-open-label">Старт</span><span class="arrow">↗</span>
+      </button>
+      <div class="intro-load" aria-hidden="true">
+        <span class="intro-load-text">загрузка</span>
+        <span class="intro-load-bar"><i></i></span>
+        <span class="intro-load-pct">0%</span>
+      </div>
+      <p class="insert-coin" aria-hidden="true">insert coin <span>▮</span></p>
+    </div>
+
+    <span class="intro-flash" aria-hidden="true"></span>
+  </section>
+
+  <main class="card" id="card" hidden>
+    <span class="splash s1" aria-hidden="true"></span>
+    <span class="splash s2" aria-hidden="true"></span>
+    <span class="splash s3" aria-hidden="true"></span>
+
+    <div class="card-top">
+      <span class="tag">от Моти</span>
+      <button class="share-btn" id="shareBtn" type="button" aria-label="Поделиться">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7"/><path d="M12 3v13M8 7l4-4 4 4"/></svg>
+        <span>поделиться</span>
+      </button>
+    </div>
+    <span class="card-stamp" aria-hidden="true">handmade · 12.12</span>
+
+    <header class="hero">
+      <span class="hero-sticker hs-date" aria-hidden="true">12 · 12</span>
+      <span class="hero-sticker hs-note" aria-hidden="true">only for Polina</span>
+      <p class="kicker">с днём рождения</p>
+      <h1 class="hero-title"><span id="nameHit" title="нажми на имя">ПОЛИНА</span></h1>
+      <svg class="under" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M6 20 C 110 4, 205 27, 312 12 S 510 24, 594 9" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+      <div class="date"><span>12</span><i></i><span>ДЕКАБРЯ</span></div>
+      <p class="hero-egg" id="heroEgg" hidden>И ещё одно: ты — огонь. ✕</p>
+    </header>
+
+    <div class="marquee card-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Полина <em>✦</em> 12 декабря <em>✦</em> с днём рождения <em>✦</em> от Моти <em>✦</em> </span>
+        <span>Полина <em>✦</em> 12 декабря <em>✦</em> с днём рождения <em>✦</em> от Моти <em>✦</em> </span>
+      </div>
+    </div>
+
+    <section class="block" data-reveal>
+      <div class="block-deco" aria-hidden="true">
+        <span class="deco-tag acid" style="right:2%;top:-36px;transform:rotate(6deg)">потри сильнее</span>
+        <span class="deco-tag dark" style="left:2%;top:-36px;transform:rotate(-4deg)">не подглядывай</span>
+        <span class="deco-star" style="left:34%;top:-34px;font-size:1.5rem">✦</span>
+        <span class="spraycan" style="right:7%;bottom:10px"></span>
+      </div>
+      <h2 class="block-title"><span class="title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l4-4 4 4 4-7 6 7"/><path d="M3 18h18"/></svg></span> сотри краску <small class="counter" id="scratchCount">0%</small></h2>
+      <div class="scratch-wrap" id="scratchWrap">
+        <div class="scratch-message">
+          <span class="sm-tag">С ДНЁМ!</span>
+          <strong>Полина, с днём рождения! Пусть всё, что задумано, сбудется.</strong>
+        </div>
+        <canvas id="scratch" aria-label="Сотри краску пальцем или мышью, чтобы увидеть поздравление"></canvas>
+        <p class="scratch-hint" id="scratchHint">← потри здесь →</p>
+        <div class="scratch-bar"><i id="scratchBar"></i></div>
+      </div>
+      <button class="replay" id="scratchReplay" type="button" hidden>закрасить снова ✕</button>
+    </section>
+
+    <section class="block" data-reveal="left">
+      <div class="block-deco" aria-hidden="true">
+        <span class="deco-tag red" style="right:2%;top:-36px;transform:rotate(-5deg)">6 причин</span>
+        <span class="deco-tag dark" style="left:2%;top:-36px;transform:rotate(4deg)">открой все</span>
+        <span class="deco-star" style="right:28%;top:-34px;color:var(--red);font-size:1.5rem">✕</span>
+      </div>
+      <h2 class="block-title"><span class="title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.9 6.2 20l1.1-6.6L2.6 8.8l6.5-.9z"/></svg></span> почему ты крутая <small class="counter" id="reasonCount">0 / 6</small></h2>
+      <p class="reasons-hint">нажми на стикер ↘</p>
+      <div class="reasons-grid" id="reasonsGrid">
+        <button class="reason-sticker rs-1" type="button" data-reason="С тобой легко быть собой — и это редкая штука." aria-expanded="false">
+          <span class="rs-num">01</span>
+          <span class="rs-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6l5 10 11 1.6-8 7.8 1.9 11L24 31.2 14.1 36.4 16 25.4 8 17.6 19 16z" fill="#0c0c0d" stroke="#0c0c0d" stroke-width="2"/></svg></span>
+          <span class="rs-label">открой</span>
+          <span class="rs-text"></span>
+        </button>
+        <button class="reason-sticker rs-2" type="button" data-reason="У тебя свой стиль, и он реально цепляет." aria-expanded="false">
+          <span class="rs-num">02</span>
+          <span class="rs-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 38s-14-8.4-14-18.5C10 13.7 14.3 10 19.2 10c2.8 0 4.8 1.2 4.8 1.2S26 10 28.8 10C33.7 10 38 13.7 38 19.5 38 29.6 24 38 24 38z" fill="#f3f0e7" stroke="#0c0c0d" stroke-width="2"/></svg></span>
+          <span class="rs-label">открой</span>
+          <span class="rs-text"></span>
+        </button>
+        <button class="reason-sticker rs-3" type="button" data-reason="Ты умеешь смеяться так, что настроение поднимается у всех вокруг." aria-expanded="false">
+          <span class="rs-num">03</span>
+          <span class="rs-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="#0c0c0d"/><path d="M18 20h2.5M27.5 20H30" stroke="#d7ff45" stroke-width="2.2" stroke-linecap="round"/><path d="M17 28c2 4 5 5 7 5s5-1 7-5" fill="none" stroke="#d7ff45" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <span class="rs-label">открой</span>
+          <span class="rs-text"></span>
+        </button>
+        <button class="reason-sticker rs-4" type="button" data-reason="Когда ты за что-то берёшься, в этом чувствуется характер." aria-expanded="false">
+          <span class="rs-num">04</span>
+          <span class="rs-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M28 4L14 26h10l-4 18 16-24H26z" fill="#f3f0e7" stroke="#0c0c0d" stroke-width="2" stroke-linejoin="round"/></svg></span>
+          <span class="rs-label">открой</span>
+          <span class="rs-text"></span>
+        </button>
+        <button class="reason-sticker rs-5" type="button" data-reason="С тобой даже обычный день становится интереснее." aria-expanded="false">
+          <span class="rs-num">05</span>
+          <span class="rs-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 8c6 0 10 4 10 9 0 7-6 9-8 13h-4c-2-4-8-6-8-13 0-5 4-9 10-9z" fill="#0c0c0d" stroke="#0c0c0d" stroke-width="2"/><path d="M20 34h8M21 38h6" stroke="#0c0c0d" stroke-width="2" stroke-linecap="round"/><path d="M24 16v6l4 2" stroke="#f26b2c" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span class="rs-label">открой</span>
+          <span class="rs-text"></span>
+        </button>
+        <button class="reason-sticker rs-6" type="button" data-reason="Ты — тот человек, рядом с которым хочется быть смелее." aria-expanded="false">
+          <span class="rs-num">06</span>
+          <span class="rs-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6l4 8 4-4 2 10 6-2-4 10H12l-4-10 6 2 2-10 4 4z" fill="#0c0c0d" stroke="#0c0c0d" stroke-width="2"/><rect x="12" y="30" width="24" height="6" rx="1" fill="#0c0c0d"/></svg></span>
+          <span class="rs-label">открой</span>
+          <span class="rs-text"></span>
+        </button>
+      </div>
+      <p class="reasons-done" id="reasonsDone" hidden>все 6 открыты — да, так и есть ✕</p>
+    </section>
+
+    <section class="block" data-reveal="right">
+      <div class="block-deco" aria-hidden="true">
+        <span class="deco-tag acid" style="left:2%;top:-36px;transform:rotate(-6deg)">для Полины</span>
+        <span class="deco-tag dark" style="right:2%;top:-36px;transform:rotate(5deg)">всё открывается</span>
+        <span class="deco-star" style="right:30%;top:-34px;color:var(--orange);font-size:1.5rem">✷</span>
+      </div>
+      <h2 class="block-title"><span class="title-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M15 22v-4a3 3 0 0 0-6 0v4M2 7h20v5H2z"/><path d="M12 22V7M7 7c-1.5 0-3-1-3-2.5S5.5 2 7 2c2.5 0 5 5 5 5s2.5-5 5-5c1.5 0 3 1 3 2.5S18.5 7 17 7"/></svg></span> подарки</h2>
+      <div class="portal-grid">
+        <a class="portal p-gifts" href="gifts.html">
+          <span class="p-tape" aria-hidden="true"></span>
+          <span class="p-index" aria-hidden="true">01</span>
+          <span class="p-kicker">6 вкладышей · 3 письма</span>
+          <span class="p-title">ПОДАРКИ</span>
+          <svg class="p-art p-art-gifts" viewBox="0 0 152 84" aria-hidden="true" focusable="false">
+
+            <defs>
+              <linearGradient id="pgEnvRed" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff5b66"/><stop offset=".55" stop-color="#e63946"/><stop offset="1" stop-color="#8d2230"/>
+              </linearGradient>
+              <linearGradient id="pgEnvAcid" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#eaff8a"/><stop offset=".55" stop-color="#d7ff45"/><stop offset="1" stop-color="#7fa51c"/>
+              </linearGradient>
+              <linearGradient id="pgEnvOrange" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff9a5c"/><stop offset=".55" stop-color="#f26b2c"/><stop offset="1" stop-color="#a63f12"/>
+              </linearGradient>
+              <linearGradient id="pgSealAcid" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f2ffb0"/><stop offset="1" stop-color="#d7ff45"/>
+              </linearGradient>
+              <linearGradient id="pgSealRed" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff7e87"/><stop offset="1" stop-color="#c82939"/>
+              </linearGradient>
+            </defs>
+            <g class="p-env" transform="translate(5 7) rotate(-6 21 14)">
+              <rect x="-2" y="-1" width="45" height="30" rx="3" fill="#e63946" opacity=".18"/>
+              <rect x="8" y="-3" width="26" height="9" rx="1" fill="#f3f0e7" stroke="#0c0c0c" stroke-width="1"/>
+              <path d="M10 0h22" stroke="#e63946" stroke-width="1.2" opacity=".7"/>
+              <rect x="1.5" y="1.5" width="39" height="25" rx="2" fill="url(#pgEnvRed)" stroke="#0c0c0c" stroke-width="1.8"/>
+              <path d="M2 3 L21 16.5 L40 3 Z" fill="#ff7b84" stroke="#0c0c0c" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M2 25 L14.5 14.5 M40 25 L27.5 14.5" fill="none" stroke="#ffd0d3" stroke-width="1.1" opacity=".75"/>
+              <path d="M4 27 L21 16.5 L38 27" fill="none" stroke="#8d2230" stroke-width="1" opacity=".7"/>
+              <rect x="4" y="5" width="9" height="7" rx="1" fill="#d7ff45" stroke="#0c0c0c" stroke-width="1"/>
+              <path d="M8.5 6.4l1 2.1 2.3.2-1.7 1.5.5 2.2-2.1-1.2-2.1 1.2.5-2.2-1.7-1.5 2.3-.2z" fill="#0c0c0c"/>
+              <circle cx="21" cy="17.5" r="5" fill="url(#pgSealAcid)" stroke="#0c0c0c" stroke-width="1.5"/>
+              <path d="M19 15.5l4 4 M23 15.5l-4 4" stroke="#0c0c0c" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="19" cy="15.7" r=".8" fill="#fff" opacity=".9"/>
+            </g>
+            <g class="p-env" transform="translate(54 3) rotate(3 21 14)">
+              <rect x="-2" y="-1" width="45" height="30" rx="3" fill="#d7ff45" opacity=".18"/>
+              <rect x="8" y="-3" width="26" height="9" rx="1" fill="#f3f0e7" stroke="#0c0c0c" stroke-width="1"/>
+              <path d="M10 0h22" stroke="#d7ff45" stroke-width="1.2" opacity=".8"/>
+              <rect x="1.5" y="1.5" width="39" height="25" rx="2" fill="url(#pgEnvAcid)" stroke="#0c0c0c" stroke-width="1.8"/>
+              <path d="M2 3 L21 16.5 L40 3 Z" fill="#e9ff9c" stroke="#0c0c0c" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M2 25 L14.5 14.5 M40 25 L27.5 14.5" fill="none" stroke="#5f7d12" stroke-width="1.1" opacity=".7"/>
+              <path d="M4 27 L21 16.5 L38 27" fill="none" stroke="#9dbf2b" stroke-width="1" opacity=".8"/>
+              <rect x="29" y="5" width="9" height="7" rx="1" fill="#e63946" stroke="#0c0c0c" stroke-width="1"/>
+              <path d="M33.5 6.4l1 2.1 2.3.2-1.7 1.5.5 2.2-2.1-1.2-2.1 1.2.5-2.2-1.7-1.5 2.3-.2z" fill="#f3f0e7"/>
+              <circle cx="21" cy="17.5" r="5" fill="url(#pgSealRed)" stroke="#0c0c0c" stroke-width="1.5"/>
+              <path d="M19 15.5l4 4 M23 15.5l-4 4" stroke="#f3f0e7" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="19" cy="15.7" r=".8" fill="#fff" opacity=".7"/>
+            </g>
+            <g class="p-env" transform="translate(103 8) rotate(-3 21 14)">
+              <rect x="-2" y="-1" width="45" height="30" rx="3" fill="#f26b2c" opacity=".18"/>
+              <rect x="8" y="-3" width="26" height="9" rx="1" fill="#f3f0e7" stroke="#0c0c0c" stroke-width="1"/>
+              <path d="M10 0h22" stroke="#f26b2c" stroke-width="1.2" opacity=".8"/>
+              <rect x="1.5" y="1.5" width="39" height="25" rx="2" fill="url(#pgEnvOrange)" stroke="#0c0c0c" stroke-width="1.8"/>
+              <path d="M2 3 L21 16.5 L40 3 Z" fill="#ffab77" stroke="#0c0c0c" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M2 25 L14.5 14.5 M40 25 L27.5 14.5" fill="none" stroke="#ffe0cc" stroke-width="1.1" opacity=".8"/>
+              <path d="M4 27 L21 16.5 L38 27" fill="none" stroke="#a63f12" stroke-width="1" opacity=".75"/>
+              <rect x="4" y="5" width="9" height="7" rx="1" fill="#f3f0e7" stroke="#0c0c0c" stroke-width="1"/>
+              <path d="M8.5 6.4l1 2.1 2.3.2-1.7 1.5.5 2.2-2.1-1.2-2.1 1.2.5-2.2-1.7-1.5 2.3-.2z" fill="#e63946"/>
+              <circle cx="21" cy="17.5" r="5" fill="url(#pgSealAcid)" stroke="#0c0c0c" stroke-width="1.5"/>
+              <path d="M19 15.5l4 4 M23 15.5l-4 4" stroke="#0c0c0c" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="19" cy="15.7" r=".8" fill="#fff" opacity=".9"/>
+            </g>
+            <g class="p-gift" transform="translate(35 48)">
+              <rect x="2" y="2" width="34" height="9" fill="#d7ff45" stroke="#0c0c0d" stroke-width="2"/>
+              <rect x="3.5" y="11" width="31" height="21" fill="#d7ff45" stroke="#0c0c0d" stroke-width="2"/>
+              <rect x="15" y="2" width="7" height="30" fill="#e63946" stroke="#0c0c0d" stroke-width="1.2"/>
+              <ellipse cx="12.5" cy="3.5" rx="6" ry="3.4" fill="#e63946" stroke="#0c0c0d" stroke-width="1.2" transform="rotate(-18 12.5 3.5)"/>
+              <ellipse cx="24.5" cy="3.5" rx="6" ry="3.4" fill="#e63946" stroke="#0c0c0d" stroke-width="1.2" transform="rotate(18 24.5 3.5)"/>
+              <circle cx="18.5" cy="4.5" r="3" fill="#e63946" stroke="#0c0c0d" stroke-width="1.2"/>
+            </g>
+            <g class="p-gift" transform="translate(85 52)">
+              <rect x="2" y="2" width="30" height="8" fill="#f26b2c" stroke="#0c0c0d" stroke-width="2"/>
+              <rect x="3.5" y="10" width="27" height="18" fill="#f26b2c" stroke="#0c0c0d" stroke-width="2"/>
+              <rect x="13" y="2" width="6" height="26" fill="#f3f0e7" stroke="#0c0c0d" stroke-width="1.2"/>
+              <ellipse cx="10" cy="3.5" rx="5.4" ry="3" fill="#f3f0e7" stroke="#0c0c0d" stroke-width="1.1" transform="rotate(-18 10 3.5)"/>
+              <ellipse cx="22" cy="3.5" rx="5.4" ry="3" fill="#f3f0e7" stroke="#0c0c0d" stroke-width="1.1" transform="rotate(18 22 3.5)"/>
+              <circle cx="16" cy="4.5" r="2.7" fill="#f3f0e7" stroke="#0c0c0d" stroke-width="1.1"/>
+            </g>
+          <g class="p-detail">
+              <path d="M67 9l1.8 4.4 4.7.4-3.6 3 1.1 4.6L67 19l-4 2.4 1.1-4.6-3.6-3 4.7-.4z" fill="#d7ff45" stroke="#0c0c0c" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M136 34l1.4 3.4 3.6.3-2.8 2.3.9 3.5-3.1-1.9-3 1.9.8-3.5-2.7-2.3 3.6-.3z" fill="#e63946" stroke="#0c0c0c" stroke-width="1.1" stroke-linejoin="round"/>
+              <path d="M20 44l2 5M148 46l-2 5M72 78l2 4" stroke="#d7ff45" stroke-width="2" stroke-linecap="round"/>
+              <g fill="#f3f0e7" opacity=".85"><circle cx="48" cy="19" r="1.5"/><circle cx="97" cy="14" r="1.4"/><circle cx="132" cy="26" r="1.4"/></g>
+              <path d="M40 55h26M94 58h14" stroke="#fff" stroke-width="1.6" opacity=".35" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <span class="p-arrow">открыть ↗</span>
+        </a>
+        <a class="portal p-tree" href="tree.html">
+          <span class="p-tape" aria-hidden="true"></span>
+          <span class="p-index" aria-hidden="true">02</span>
+          <span class="p-kicker">12 игрушек · гирлянда</span>
+          <span class="p-title">ЁЛКА</span>
+          <svg class="p-art p-art-tree" viewBox="0 0 96 84" aria-hidden="true" focusable="false">
+            <ellipse cx="48" cy="81" rx="30" ry="2.6" fill="#000" opacity=".55"/>
+            <path d="M39 78 h18 l2 4 h-22 z" fill="#2a2a2d" stroke="#0c0c0d" stroke-width="1.2"/>
+            <rect x="43.5" y="66" width="9" height="13" fill="#5a4231" stroke="#0c0c0d" stroke-width="1.4"/>
+            <path d="M48 46 L82 78 L72 75 L76 81 L20 81 L24 75 L14 78 Z" fill="#17271d" stroke="#0c0c0d" stroke-width="1.6"/>
+            <path d="M48 32 L73 60 L64 57 L68 63 L28 63 L32 57 L23 60 Z" fill="#1e3125" stroke="#0c0c0d" stroke-width="1.6"/>
+            <path d="M48 18 L65 41 L58 39 L61 45 L35 45 L38 39 L31 41 Z" fill="#243a2b" stroke="#0c0c0d" stroke-width="1.6"/>
+            <g fill="none" stroke="#e9e5dc" stroke-width="1.1" stroke-dasharray="2 3" opacity=".45">
+              <path d="M37 40 Q48 45 59 40"/>
+              <path d="M30 58 Q48 64 66 58"/>
+              <path d="M22 75 Q48 82 74 75"/>
+            </g>
+            <g stroke="#0c0c0d" stroke-width=".9">
+              <circle class="bauble-dot" cx="40" cy="42" r="2.9" fill="#e63946" style="--d:.1s"/>
+              <circle class="bauble-dot" cx="56" cy="41" r="2.7" fill="#d7ff45" style="--d:.7s"/>
+              <circle class="bauble-dot" cx="34" cy="57" r="2.8" fill="#f3f0e7" style="--d:1.2s"/>
+              <circle class="bauble-dot" cx="62" cy="57" r="3" fill="#f26b2c" style="--d:.4s"/>
+              <circle class="bauble-dot" cx="42" cy="73" r="2.8" fill="#d7ff45" style="--d:1.6s"/>
+              <circle class="bauble-dot" cx="56" cy="73" r="3" fill="#e63946" style="--d:.9s"/>
+            </g>
+            <g fill="#fff" opacity=".85">
+              <circle cx="39" cy="41" r=".8"/><circle cx="55" cy="40" r=".7"/><circle cx="33" cy="56" r=".7"/>
+              <circle cx="61" cy="56" r=".8"/><circle cx="41" cy="72" r=".7"/><circle cx="55" cy="72" r=".8"/>
+            </g>
+            <path d="M48 2 L51 10.5 L60 10.5 L53 16 L56 25 L48 20 L40 25 L43 16 L36 10.5 L45 10.5 Z" fill="#d7ff45" stroke="#0c0c0d" stroke-width="1.5"/>
+          <g class="p-detail">
+              <path d="M20 18l1.6 3.8 4 .4-3 2.4.8 3.8-3.4-2-3.2 2 .8-3.8-3-2.4 4-.4z" fill="#e63946" stroke="#0c0c0c" stroke-width="1.1"/>
+              <path d="M78 30l1.4 3.2 3.4.3-2.6 2.2.8 3.3-3-1.8-2.8 1.8.7-3.3-2.5-2.2 3.4-.3z" fill="#f26b2c" stroke="#0c0c0c" stroke-width="1"/>
+              <g fill="#f3f0e7" opacity=".8"><circle cx="27" cy="49" r="1.1"/><circle cx="70" cy="55" r="1.2"/><circle cx="18" cy="68" r="1"/><circle cx="77" cy="67" r="1.2"/></g>
+              <path d="M43 19l2-4M55 20l2-4M35 36l2-4" stroke="#fff" stroke-width="1.4" opacity=".55" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <span class="p-arrow">открыть ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="card-foot">
+      <span>— Мотя</span>
+      <button class="share-btn share-btn-foot" id="shareBtnFoot" type="button" aria-label="Поделиться открыткой">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7"/><path d="M12 3v13M8 7l4-4 4 4"/></svg>
+        <span>поделиться ↗</span>
+      </button>
+    </footer>
+  </main>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+</body>
+</html>

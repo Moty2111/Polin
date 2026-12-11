@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0c0d">
+  <title>Лови момент — для Полины</title>
+  <meta name="description" content="Мини-сюрприз для Полины.">
+  <meta property="og:title" content="Полина, с днём рождения">
+  <meta property="og:description" content="Маленький сюрприз внутри открытки.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="og-image.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0d'/%3E%3Ctext x='32' y='47' font-family='Arial Black,Arial' font-size='42' font-weight='900' text-anchor='middle' fill='%23d7ff45'%3E%D0%9F%3C/text%3E%3Ccircle cx='52' cy='13' r='6' fill='%23e63946'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Rubik+Mono+One&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="game">
+  <div class="wall" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="site">
+    <header class="page-head">
+      <a class="back" href="tree.html">← к ёлке</a>
+      <p class="kicker">сюрприз под ёлкой · 02</p>
+      <h1 class="page-title">ЛОВИ<br><em>МОМЕНТ</em></h1>
+      <p class="page-count">поймай 12 искр за 20 секунд</p>
+    </header>
+    <section class="block game-block" data-reveal>
+    <div class="game-hud">
+      <span class="counter" id="gScore">0 / 12</span>
+      <span class="counter" id="gTime">20 с</span>
+      <button class="page-btn ghost small" id="gReset" type="button">сброс ✕</button>
+    </div>
+    <div class="game-start" id="gStart">
+      <p class="game-rule">Лови светящиеся искры, нажимая на них. Успей набрать 12 за 20 секунд.</p>
+      <button class="page-btn" id="gStartBtn" type="button">СТАРТ ↗</button>
+    </div>
+    <div class="catch-arena" id="arena" hidden aria-label="Поле игры"></div>
+    <div class="game-win" id="gWin" hidden>
+      <div class="win-sticker">✦</div>
+      <p class="win-title">Момент пойман!</p>
+      <p class="win-text">Рефлексы огонь. Хорошие моменты тоже пусть ловятся так же легко.</p>
+      <p class="win-sign">— Мотя</p>
+      <button class="page-btn" id="gAgain" type="button">ещё раз ↗</button>
+    </div>
+    <div class="game-win lose" id="gLose" hidden>
+      <div class="win-sticker">☄</div>
+      <p class="win-title">Почти!</p>
+      <p class="win-text">Ещё чуть-чуть — и всё получится. Попробуй снова.</p>
+      <button class="page-btn" id="gRetry" type="button">ещё раз ↗</button>
+    </div>
+  </section>
+    <nav class="page-nav">
+      <a class="page-btn ghost" href="tree.html">← назад к ёлке</a>
+      <a class="page-btn" href="index.html">на главную</a>
+    </nav>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <script src="script.js" defer></script>
+  <script>window.addEventListener('DOMContentLoaded',()=>{
+    const arena=document.getElementById('arena');
+    const start=document.getElementById('gStart');
+    const startBtn=document.getElementById('gStartBtn');
+    const win=document.getElementById('gWin');
+    const lose=document.getElementById('gLose');
+    const scoreEl=document.getElementById('gScore');
+    const timeEl=document.getElementById('gTime');
+    const reset=document.getElementById('gReset');
+    const again=document.getElementById('gAgain');
+    const retry=document.getElementById('gRetry');
+    let score=0,time=20,timer=null,spawn=null,running=false;
+    const icons=['✦','★','✧','◆','✷','●'];
+    function clearField(){ arena.innerHTML=''; }
+    function spawnSpark(){
+      if(!running) return;
+      const b=document.createElement('button');
+      b.type='button'; b.className='spark-target';
+      b.textContent=icons[Math.floor(Math.random()*icons.length)];
+      const size=44+Math.random()*20;
+      b.style.width=size+'px'; b.style.height=size+'px';
+      b.style.left=(6+Math.random()*70)+'%';
+      b.style.top=(8+Math.random()*72)+'%';
+      b.style.setProperty('--sc', ['#d7ff45','#e63946','#f3f0e7','#f26b2c'][Math.floor(Math.random()*4)]);
+      b.addEventListener('click',()=>{
+        if(!running||b.classList.contains('hit')) return;
+        b.classList.add('hit'); score++; scoreEl.textContent=score+' / 12';
+        try{window.burst&&window.burst(8,b);}catch(e){}
+        b.remove();
+        if(score>=12) endGame(true);
+      });
+      arena.appendChild(b);
+      setTimeout(()=>{ if(b.parentNode) b.remove(); }, 1400);
+    }
+    function endGame(won){
+      running=false; clearInterval(timer); clearInterval(spawn); timer=null; spawn=null;
+      clearField();
+      arena.hidden=true;
+      const panel = won ? win : lose;
+      if(won){ win.hidden=false; lose.hidden=true; try{window.burst&&window.burst(180,win);}catch(e){} }
+      else { lose.hidden=false; win.hidden=true; }
+      panel.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    function startGame(){
+      score=0; time=20; running=true; win.hidden=true; lose.hidden=true;
+      scoreEl.textContent='0 / 12'; timeEl.textContent='20 с';
+      start.hidden=true; arena.hidden=false; clearField();
+      spawnSpark(); spawnSpark();
+      spawn=setInterval(spawnSpark, 650);
+      timer=setInterval(()=>{
+        time--; timeEl.textContent=time+' с';
+        if(time<=0) endGame(score>=12);
+      },1000);
+    }
+    function resetGame(){
+      running=false; clearInterval(timer); clearInterval(spawn); timer=null; spawn=null;
+      score=0; time=20; scoreEl.textContent='0 / 12'; timeEl.textContent='20 с';
+      clearField(); arena.hidden=true; start.hidden=false; win.hidden=true; lose.hidden=true;
+    }
+    startBtn.addEventListener('click',startGame);
+    again.addEventListener('click',startGame);
+    retry.addEventListener('click',startGame);
+    reset.addEventListener('click',resetGame);
+  });</script>
+</body>
+</html>

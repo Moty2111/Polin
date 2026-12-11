@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0c0d">
+  <title>Собери это — для Полины</title>
+  <meta name="description" content="Мини-сюрприз для Полины.">
+  <meta property="og:title" content="Полина, с днём рождения">
+  <meta property="og:description" content="Маленький сюрприз внутри открытки.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="og-image.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0d'/%3E%3Ctext x='32' y='47' font-family='Arial Black,Arial' font-size='42' font-weight='900' text-anchor='middle' fill='%23d7ff45'%3E%D0%9F%3C/text%3E%3Ccircle cx='52' cy='13' r='6' fill='%23e63946'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Rubik+Mono+One&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="game">
+  <div class="wall" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="site">
+    <header class="page-head">
+      <a class="back" href="tree.html">← к ёлке</a>
+      <p class="kicker">сюрприз под ёлкой · 03</p>
+      <h1 class="page-title">СОБЕРИ<br><em>ЭТО</em></h1>
+      <p class="page-count">собери фигуру по кусочкам</p>
+    </header>
+    <section class="block game-block" data-reveal>
+    <div class="game-hud">
+      <span class="counter" id="gPieces">0 / 6</span>
+      <button class="page-btn ghost small" id="gReset" type="button">сброс ✕</button>
+    </div>
+    <div class="game-start" id="gStart">
+      <p class="game-rule">Нажимай на кусочки вокруг, чтобы собрать фигуру в центре. Собери все 6.</p>
+      <button class="page-btn" id="gStartBtn" type="button">СТАРТ ↗</button>
+    </div>
+    <div class="heart-game" id="heartGame" hidden>
+      <div class="heart-board" id="heartBoard" aria-label="Поле сборки">
+        <svg class="heart-svg" viewBox="0 0 200 180" aria-hidden="true">
+          <defs>
+            <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path id="hp1" class="heart-piece" d="M100 165 L35 100 C10 75 15 40 45 28 C65 20 88 28 100 48 Z"/>
+          <path id="hp2" class="heart-piece" d="M100 165 L165 100 C190 75 185 40 155 28 C135 20 112 28 100 48 Z"/>
+          <path id="hp3" class="heart-piece" d="M100 48 C88 28 65 20 45 28 C25 36 18 60 30 82 L100 95 Z"/>
+          <path id="hp4" class="heart-piece" d="M100 48 C112 28 135 20 155 28 C175 36 182 60 170 82 L100 95 Z"/>
+          <path id="hp5" class="heart-piece" d="M30 82 C40 100 60 120 100 165 L100 95 Z"/>
+          <path id="hp6" class="heart-piece" d="M170 82 C160 100 140 120 100 165 L100 95 Z"/>
+          <path class="heart-outline" d="M100 165 L35 100 C10 75 15 40 45 28 C65 20 88 28 100 48 C112 28 135 20 155 28 C185 40 190 75 165 100 Z"/>
+        </svg>
+      </div>
+      <div class="piece-pool" id="piecePool" aria-label="Кусочки"></div>
+    </div>
+    <div class="game-win" id="gWin" hidden>
+      <div class="win-sticker">❤</div>
+      <p class="win-title">Собрано!</p>
+      <p class="win-text">Получилось целое сердечко. Пусть и у тебя всё важное складывается так же.</p>
+      <p class="win-sign">— Мотя</p>
+      <button class="page-btn" id="gAgain" type="button">ещё раз ↗</button>
+    </div>
+  </section>
+    <nav class="page-nav">
+      <a class="page-btn ghost" href="tree.html">← назад к ёлке</a>
+      <a class="page-btn" href="index.html">на главную</a>
+    </nav>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <script src="script.js" defer></script>
+  <script>window.addEventListener('DOMContentLoaded',()=>{
+    const start=document.getElementById('gStart');
+    const startBtn=document.getElementById('gStartBtn');
+    const game=document.getElementById('heartGame');
+    const pool=document.getElementById('piecePool');
+    const win=document.getElementById('gWin');
+    const piecesEl=document.getElementById('gPieces');
+    const reset=document.getElementById('gReset');
+    const again=document.getElementById('gAgain');
+    const ids=['hp1','hp2','hp3','hp4','hp5','hp6'];
+    const colors=['#e63946','#f26b2c','#d7ff45','#f3f0e7','#e63946','#d7ff45'];
+    let placed=0;
+    function build(){
+      placed=0; piecesEl.textContent='0 / 6'; win.hidden=true; pool.innerHTML=''; game.hidden=false;
+      ids.forEach((id,i)=>{
+        const el=document.getElementById(id);
+        if(el){ el.classList.remove('placed'); el.style.fill=''; }
+      });
+      const order=[...ids].map((id,i)=>({id,i})).sort(()=>Math.random()-0.5);
+      order.forEach((item)=>{
+        const b=document.createElement('button');
+        b.type='button'; b.className='piece-btn'; b.dataset.target=item.id;
+        b.style.setProperty('--pc', colors[item.i]);
+        b.innerHTML='<span>'+(item.i+1)+'</span>';
+        b.addEventListener('click',()=>{
+          if(b.classList.contains('done')) return;
+          const target=document.getElementById(item.id);
+          if(!target) return;
+          target.classList.add('placed');
+          target.style.fill=colors[item.i];
+          b.classList.add('done'); b.disabled=true;
+          placed++; piecesEl.textContent=placed+' / 6';
+          try{window.burst&&window.burst(14,b);}catch(e){}
+          if(placed===6){ setTimeout(()=>{ game.hidden=true; win.hidden=false; win.scrollIntoView({behavior:'smooth',block:'center'}); try{window.burst&&window.burst(180,win);}catch(e){} },350); }
+        });
+        pool.appendChild(b);
+      });
+    }
+    function startGame(){ start.hidden=true; build(); }
+    function resetGame(){ start.hidden=false; game.hidden=true; pool.innerHTML=''; win.hidden=true; placed=0; piecesEl.textContent='0 / 6'; ids.forEach((id)=>{const el=document.getElementById(id); if(el){el.classList.remove('placed'); el.style.fill='';}}); }
+    startBtn.addEventListener('click',startGame);
+    again.addEventListener('click',()=>{win.hidden=true; build();});
+    reset.addEventListener('click',resetGame);
+  });</script>
+</body>
+</html>

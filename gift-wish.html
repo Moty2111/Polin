@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0c0d">
+  <title>Желание — подарки для Полины</title>
+  <meta name="description" content="Желание для Полины.">
+  <meta property="og:title" content="Полина, с днём рождения">
+  <meta property="og:description" content="Маленькое желание для Полины.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="og-image.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0d'/%3E%3Ctext x='32' y='47' font-family='Arial Black,Arial' font-size='42' font-weight='900' text-anchor='middle' fill='%23d7ff45'%3E%D0%9F%3C/text%3E%3Ccircle cx='52' cy='13' r='6' fill='%23e63946'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Rubik+Mono+One&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="wish">
+  <div class="wall" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="site single">
+    <header class="page-head">
+      <a class="back" href="gifts.html">← все подарки</a>
+      <p class="kicker">02 · желание</p>
+      <h1 class="page-title">ОДНО<br><em>ЖЕЛАНИЕ</em></h1>
+    </header>
+
+    <article class="gift-item big" data-reveal>
+      <button class="envelope" type="button" aria-label="Открыть конверт с желанием">
+        <span class="letter"><span class="letter-line">Нажми на конверт</span></span>
+        <span class="env-back"></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="seal">✕</span>
+      </button>
+      <div class="gift-reveal" hidden>
+        <div class="paper">
+          <p class="paper-title">Загадай что-нибудь.</p>
+          <button class="coupon" id="couponBtn" type="button">Нажми, чтобы сбылось ✕</button>
+          <p class="coupon-text" id="couponText" hidden>Пусть будет именно так, как ты хочешь. И даже чуть лучше.</p>
+          <p class="paper-sign">— Мотя</p>
+        </div>
+      </div>
+    </article>
+
+    <nav class="page-nav">
+      <a class="page-btn ghost" href="gift-letter.html">← письмо</a>
+      <button class="page-btn ghost share-btn" type="button">поделиться ↗</button>
+      <a class="page-btn" href="gift-final.html">финал →</a>
+    </nav>
+  </div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+</body>
+</html>
